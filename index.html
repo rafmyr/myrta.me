@@ -48,7 +48,8 @@
 <link rel="stylesheet" href="assets/site.css?v=7">
 <script src="assets/site.js?v=7" defer></script>
 <link rel="stylesheet" href="assets/home-improvements.css?v=6">
-<link rel="stylesheet" href="assets/home-v106.css?v=6">
+<link rel="stylesheet" href="assets/home-v106.css?v=7">
+<link rel="stylesheet" href="assets/portret.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-pl="Przejdź do treści" data-en="Skip to content">Przejdź do treści</a>
@@ -74,13 +75,20 @@
 
   <main id="main-content" tabindex="-1">
     <!-- HERO -->
-    <section class="hero container reveal">
-      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-label" id="heroLabel">STRATEG · ANALITYK · PM</div>
-      <h1 class="hero-headline" id="heroHeadline">Porządkuję firmy, które urosły szybciej niż ich struktura</h1>
-      <p class="hero-subtitle" id="heroSubtitle">Strategia, procesy, wdrożenie, dziś także z agentami AI. Od kilkunastu do 3&nbsp;800 lokalizacji: wszędzie ten sam wzór, inna skala.</p>
-    <a href="#kontakt" class="hero-cta" id="heroCTA">Napisz o swoim wyzwaniu →</a>
-    <a href="#projekty" class="hero-secondary" data-pl="Zobacz projekty" data-en="See projects">Zobacz projekty</a>
+    <section class="hero container reveal dots">
+      <canvas class="dots-canvas" id="dotsCanvas" aria-hidden="true"></canvas>
+      <div class="dots-text">
+        <h1 class="hero-headline" id="heroHeadline">Porządkuję firmy, które urosły szybciej niż ich struktura</h1>
+        <p class="hero-subtitle" id="heroSubtitle">Strategia, procesy, wdrożenie, dziś także z agentami AI. Od kilkunastu do 3&nbsp;800 lokalizacji: wszędzie ten sam wzór, inna skala.</p>
+        <div class="dots-actions">
+          <a href="#kontakt" class="hero-cta" id="heroCTA">Napisz o swoim wyzwaniu →</a>
+          <a href="#projekty" class="hero-secondary" data-pl="Zobacz projekty" data-en="See projects">Zobacz projekty</a>
+        </div>
+      </div>
+      <div class="dots-side">
+        <div class="dots-face" id="dotsFace" role="img" aria-label="Portret Rafała Myrty ułożony z 3 800 kropek"><noscript><img src="profile.jpg" alt="Rafał Myrta" width="558" height="744"></noscript></div>
+        <p class="dots-cap"><span data-pl="3&nbsp;800 kropek, po jednej na każdą aptekę w&nbsp;sieci, którą zarządzałem." data-en="3,800 dots, one for every pharmacy in the network I managed.">3&nbsp;800 kropek, po jednej na każdą aptekę w&nbsp;sieci, którą zarządzałem.</span> <button type="button" id="dotsBtn">Zrób bałagan</button></p>
+      </div>
     </section>
 
     <section class="offer container" id="wspolpraca" aria-labelledby="offerTitle">
@@ -408,7 +416,8 @@
     </div>
   </footer>
 
-  <script src="assets/home.js?v=6" defer></script>
+  <script src="assets/home.js?v=7" defer></script>
+  <script src="assets/portret.js?v=1" defer></script>
   <script src="assets/orbit.js?v=5" defer></script>
   <!-- Licznik odwiedzin (GoatCounter): odkomentuj po założeniu darmowego konta
        na goatcounter.com i podmień TWOJ-KOD na własny kod strony.

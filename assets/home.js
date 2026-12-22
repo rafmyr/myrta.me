@@ -2,7 +2,6 @@ const content = {
       pl: {
         docTitle: "Rafał Myrta | Transformacja AI i strategia firm",
         nav: { about: "O mnie", kompetencje: "Kompetencje", projekty: "Projekty", standardy: "Standardy", artykuly: "Artykuły", mapa: "Mapa", kontakt: "Kontakt" },
-        heroLabel: "STRATEG · ANALITYK · PM",
         heroHeadline: "Porządkuję firmy, które urosły szybciej niż ich struktura",
         heroSubtitle: "Strategia, procesy, wdrożenie, dziś także z agentami AI. Od kilkunastu do 3 800 lokalizacji: wszędzie ten sam wzór, inna skala.",
         aboutTitle: "Rozwijam firmy. Każda inna, podobny wzór.",
@@ -62,7 +61,6 @@ const content = {
       en: {
         docTitle: "Rafał Myrta | AI transformation and business strategy",
         nav: { about: "About", kompetencje: "Competencies", projekty: "Projects", standardy: "Standards", artykuly: "Articles", mapa: "Map", kontakt: "Contact" },
-        heroLabel: "STRATEGIST · ANALYST · PM",
         heroHeadline: "I bring order to companies that grew faster than their structure",
         heroSubtitle: "Strategy, processes, implementation, and today also AI agents. From a dozen to 3,800 locations: the same pattern everywhere, different scale.",
         aboutTitle: "I grow businesses. Each one different, similar pattern.",
@@ -206,7 +204,6 @@ const content = {
       document.getElementById('navArtykuly').textContent = data.nav.artykuly;
       document.getElementById('navMapa').textContent = data.nav.mapa;
       document.getElementById('navKontakt').textContent = data.nav.kontakt;
-      document.getElementById('heroLabel').textContent = data.heroLabel;
       document.getElementById('heroHeadline').textContent = data.heroHeadline;
       document.getElementById('heroSubtitle').textContent = data.heroSubtitle;
       document.getElementById('heroCTA').textContent = data.heroCTA;
@@ -456,111 +453,6 @@ const content = {
       miniReduced.addEventListener('change', syncMini);
       document.addEventListener('visibilitychange', syncMini);
       window.addEventListener('resize', syncMini);
-    })();
-
-    // ── Hero: konstelacja (motyw mapy kompetencji) ──
-    (function() {
-      var hc = document.getElementById('heroCanvas');
-      if (!hc) return;
-      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var ctx = hc.getContext('2d');
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var W = 0, H = 0;
-
-      function size() {
-        var r = hc.getBoundingClientRect();
-        W = r.width; H = r.height;
-        hc.width = W * dpr; hc.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      size();
-      window.addEventListener('resize', size);
-
-      var N = 90;
-      var golden = Math.PI * (3 - Math.sqrt(5));
-      var nodes = [];
-      for (var i = 0; i < N; i++) {
-        var y = 1 - (i / (N - 1)) * 2;
-        var rr = Math.sqrt(1 - y * y);
-        var th = golden * i;
-        nodes.push({ x: Math.cos(th) * rr, y: y, z: Math.sin(th) * rr, s: 1.2 + (i % 5) * 0.55 });
-      }
-      var edges = [];
-      for (var j = 0; j < N; j++) {
-        var best = [-1, -1], bd = [Infinity, Infinity];
-        for (var k = 0; k < N; k++) {
-          if (k === j) continue;
-          var dx = nodes[j].x - nodes[k].x, dy = nodes[j].y - nodes[k].y, dz = nodes[j].z - nodes[k].z;
-          var d = dx * dx + dy * dy + dz * dz;
-          if (d < bd[0]) { bd[1] = bd[0]; best[1] = best[0]; bd[0] = d; best[0] = k; }
-          else if (d < bd[1]) { bd[1] = d; best[1] = k; }
-        }
-        if (best[0] >= 0) edges.push([j, best[0]]);
-        if (best[1] >= 0 && j % 2 === 0) edges.push([j, best[1]]);
-      }
-
-      var mx = 0, my = 0, tmx = 0, tmy = 0;
-      if (!reduced) {
-        window.addEventListener('mousemove', function(e) {
-          tmx = (e.clientX / window.innerWidth - 0.5);
-          tmy = (e.clientY / window.innerHeight - 0.5);
-        }, { passive: true });
-      }
-
-      var t = 0, running = false, rafId = null;
-
-      function draw() {
-        t += 0.0016;
-        mx += (tmx - mx) * 0.04;
-        my += (tmy - my) * 0.04;
-        ctx.clearRect(0, 0, W, H);
-
-        var R = Math.min(W, H) * 0.62;
-        var cx = W / 2, cy = H * 0.52;
-        var persp = 420;
-        var ry = t + mx * 0.6;
-        var rx = -0.28 + my * 0.35;
-
-        function proj(n) {
-          var x1 = n.x * Math.cos(ry) - n.z * Math.sin(ry);
-          var z1 = n.x * Math.sin(ry) + n.z * Math.cos(ry);
-          var y1 = n.y * Math.cos(rx) - z1 * Math.sin(rx);
-          var z2 = n.y * Math.sin(rx) + z1 * Math.cos(rx);
-          var sc = persp / Math.max(persp * 0.2, persp + z2 * R);  // clamp: przy wysokim hero R > persp dawało ujemny promień
-          return { x: cx + x1 * R * sc, y: cy + y1 * R * sc, z: z2, sc: sc };
-        }
-
-        var P = nodes.map(proj);
-        for (var e = 0; e < edges.length; e++) {
-          var a = P[edges[e][0]], b = P[edges[e][1]];
-          var depth = 1 - ((a.z + b.z) / 2 + 1) / 2;
-          ctx.globalAlpha = 0.04 + depth * 0.09;
-          ctx.strokeStyle = '#1d1d1f';
-          ctx.lineWidth = 0.6;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-        for (var p = 0; p < P.length; p++) {
-          var n = P[p], depth2 = 1 - (n.z + 1) / 2;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, nodes[p].s * n.sc, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(134,134,139,' + (0.12 + depth2 * 0.42) + ')';
-          ctx.fill();
-        }
-        if (!reduced && running) rafId = requestAnimationFrame(draw);
-      }
-
-      var hero = document.querySelector('.hero');
-      var io = new IntersectionObserver(function(entries) {
-        if (entries[0].isIntersecting) {
-          if (!running) { running = true; draw(); }
-          if (reduced) { draw(); }
-        } else {
-          running = false;
-          if (rafId) cancelAnimationFrame(rafId);
-        }
-      }, { threshold: 0.05 });
-      io.observe(hero);
     })();
 
     // ── Stats: count-up przy wejściu w viewport ──

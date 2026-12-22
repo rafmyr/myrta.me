@@ -1,0 +1,26 @@
+/* Góra strony głównej: portret z 3 800 kropek (v109). Logika: portret.js */
+.dots { text-align: left; padding-top: 40px; padding-bottom: 40px; display: grid; gap: 40px; align-items: center; }
+.dots .dots-canvas { position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 100%; z-index: 0; pointer-events: none; }
+.dots .hero-headline, .dots .hero-subtitle { margin-left: 0; max-width: none; text-wrap: balance; }
+.dots .hero-subtitle::after { display: none; }
+.dots .hero-cta { margin-top: 0; }
+.dots-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 32px; }
+.dots-actions .hero-secondary { margin: 0; }
+.dots-face { aspect-ratio: 558 / 720; width: 100%; }
+.dots-face img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.dots-cap { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--gray); }
+.dots-cap button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 10px 0; margin: -10px 0 -10px 4px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--gray-light); text-underline-offset: 5px; white-space: nowrap; }
+.dots-cap button:hover { text-decoration-color: var(--ink); }
+@media (min-width: 769px) {
+  .dots { grid-template-columns: 1.12fr 1fr; min-height: min(calc(100svh - 49px), 860px); }
+  .dots .hero-headline { font-size: clamp(40px, 4.2vw, 56px); line-height: 1.06; }
+}
+@media (max-width: 768px) {
+  .dots { padding-top: 20px; padding-bottom: 28px; gap: 16px; }
+  .dots-side { order: -1; display: grid; justify-items: center; }
+  .dots-face { width: auto; height: min(35svh, 320px); }
+  .dots-cap { text-align: center; margin-top: 16px; max-width: 34ch; font-size: 14px; }
+  .dots .hero-headline { font-size: clamp(32px, 9vw, 44px); margin-bottom: 12px; }
+  .dots .hero-subtitle { font-size: 16px; line-height: 1.45; }
+  .dots-actions { margin-top: 20px; }
+}
