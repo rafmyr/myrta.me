@@ -1,392 +1,12 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1d1d1f">
-  <title>Mapa kompetencji - Rafał Myrta</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%231d1d1f'/%3E%3Ctext%20x='16'%20y='22'%20text-anchor='middle'%20fill='white'%20font-family='system-ui'%20font-size='16'%20font-weight='600'%3ERM%3C/text%3E%3C/svg%3E">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="Interaktywna mapa kompetencji i doświadczeń Rafała Myrty - strategia, projekty, farmacja, CPAP i więcej.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://myrta.me/mapa.html">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-     --ink: #1d1d1f;
-     --gray: #86868b;
-     --gray-light: #d2d2d7;
-     --card-bg: #fbfbfd;
-     --white: #ffffff;
-     --sans: -apple-system, "system-ui", "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--white);
-      color: var(--ink);
-      font-family: var(--sans);
-      overflow: hidden;
-      height: 100vh;
-      width: 100vw;
-      user-select: none;
-    }
-
-    canvas { display: block; }
-
-    /* ── Nav (identical to main site) ── */
-    .topbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 24px;
-      height: 49px;
-      background: rgba(255,255,255,0.8);
-      backdrop-filter: blur(24px);
-      border-bottom: 1px solid var(--gray-light);
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .topbar-logo {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.3px;
-      text-decoration: none;
-      transition: opacity 0.3s;
-    }
-    .topbar-logo:hover { opacity: 0.7; }
-
-    .topbar-back {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--gray);
-      text-decoration: none;
-      transition: opacity 0.3s;
-    }
-    .topbar-back:hover { opacity: 0.7; }
-
-    .topbar-filters {
-      display: flex;
-      gap: 4px;
-    }
-    .topbar-filters button {
-      background: none;
-      border: 1px solid var(--gray-light);
-      color: var(--gray);
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 400;
-      padding: 5px 14px;
-      cursor: pointer;
-      transition: all 0.3s;
-      border-radius: 980px;
-      letter-spacing: 0.01em;
-    }
-    .topbar-filters button:hover {
-      color: var(--ink);
-      border-color: var(--gray);
-    }
-    .topbar-filters button.active {
-      background: var(--ink);
-      color: var(--white);
-      border-color: var(--ink);
-    }
-
-    /* ── Panel ── */
-    .panel {
-      position: fixed;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 380px;
-      z-index: 150;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(24px);
-      border-left: 1px solid var(--gray-light);
-      transform: translateX(100%);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      overflow-y: auto;
-      padding: 72px 28px 28px;
-    }
-    .panel.open { transform: translateX(0); }
-
-    .panel-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      background: none;
-      border: none;
-      color: var(--gray);
-      font-size: 18px;
-      cursor: pointer;
-      padding: 8px;
-      line-height: 1;
-      transition: color 0.2s;
-    }
-    .panel-close:hover { color: var(--ink); }
-
-    .panel-cat {
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-    .panel-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 20px;
-      color: var(--ink);
-    }
-    .panel-section { margin-bottom: 24px; }
-    .panel-section-label {
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gray);
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--gray-light);
-    }
-    .panel-desc {
-      font-size: 15px;
-      line-height: 1.5;
-      color: #515154;
-      font-style: italic;
-    }
-    .panel-case {
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--gray);
-      margin-bottom: 4px;
-    }
-    .panel-case strong { color: var(--ink); font-weight: 600; }
-    .panel-connections {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .panel-conn-tag {
-      font-size: 11px;
-      padding: 4px 10px;
-      border: 1px solid var(--gray-light);
-      border-radius: 980px;
-      color: var(--gray);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .panel-conn-tag:hover {
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-
-    .panel-article-link {
-      display: block;
-      font-size: 13px;
-      color: var(--gray);
-      text-decoration: none;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--gray-light);
-      transition: color 0.2s;
-    }
-    .panel-article-link:hover { color: var(--ink); }
-    .panel-article-link::before { content: '→ '; opacity: 0.5; }
-
-    /* ── Legend ── */
-    .legend {
-      position: fixed;
-      bottom: 20px;
-      left: 24px;
-      z-index: 100;
-      display: flex;
-      gap: 16px;
-    }
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10px;
-      color: var(--gray);
-      letter-spacing: 0.03em;
-    }
-    .legend-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-    }
-
-    /* ── Hint ── */
-    .hint {
-      position: fixed;
-      bottom: 20px;
-      right: 24px;
-      z-index: 100;
-      font-size: 10px;
-      color: var(--gray-light);
-      text-align: right;
-      line-height: 1.8;
-    }
-
-    /* ── Center title ── */
-    .center-title {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 50;
-      text-align: center;
-      pointer-events: none;
-      transition: opacity 1.5s;
-    }
-    .center-title.hidden { opacity: 0; }
-    .center-title h1 {
-      font-size: clamp(24px, 3vw, 36px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: rgba(29,29,31,0.08);
-      line-height: 1.3;
-    }
-    .center-title p {
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(29,29,31,0.15);
-      margin-top: 12px;
-      letter-spacing: 0.02em;
-    }
-
-    /* ── Mobile ── */
-    @media (max-width: 768px) {
-      .topbar-filters { display: none; }
-      .mobile-filters {
-        display: flex !important;
-        position: fixed;
-        bottom: 16px;
-        left: 12px;
-        right: 12px;
-        z-index: 100;
-        gap: 4px;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .mobile-filters button {
-        background: rgba(255,255,255,0.9);
-        border: 1px solid var(--gray-light);
-        color: var(--gray);
-        font-family: var(--sans);
-        font-size: 10px;
-        padding: 5px 10px;
-        cursor: pointer;
-        border-radius: 980px;
-      }
-      .mobile-filters button.active {
-        background: var(--ink);
-        color: var(--white);
-        border-color: var(--ink);
-      }
-      .panel {
-        width: 100%;
-        padding: 64px 20px 20px;
-      }
-      .legend { display: none; }
-      .hint { display: none; }
-    }
-
-    .mobile-filters { display: none; }
-  </style>
-</head>
-<body>
-
-<header class="topbar">
-  <div class="topbar-left">
-    <a href="index.html" class="topbar-logo">Rafał Myrta</a>
-    <a href="index.html" class="topbar-back">← Strona główna</a>
-  </div>
-  <div class="topbar-filters">
-    <button data-filter="all" class="active" id="f-all">Wszystko</button>
-    <button data-filter="dna" id="f-dna">DNA</button>
-    <button data-filter="biznes" id="f-biznes">Biznesy</button>
-    <button data-filter="skill" id="f-skill">Skills</button>
-    <button data-filter="misja" id="f-misja">Misja</button>
-    <button data-filter="meta" id="f-meta">Meta</button>
-  </div>
-</header>
-
-<div class="mobile-filters" id="mobileFilters">
-  <button data-filter="all" class="active" data-f="all">Wszystko</button>
-  <button data-filter="dna" data-f="dna">DNA</button>
-  <button data-filter="biznes" data-f="biznes">Biznesy</button>
-  <button data-filter="skill" data-f="skill">Skills</button>
-  <button data-filter="misja" data-f="misja">Misja</button>
-  <button data-filter="meta" data-f="meta">Meta</button>
-</div>
-
-<main id="main-content">
-<div class="center-title" id="centerTitle">
-  <h1>Mapa kompetencji<br>i doświadczeń</h1>
-  <p>Obróć kulę i kliknij węzeł</p>
-</div>
-
-<div class="panel" id="panel">
-  <button class="panel-close" data-close-panel>×</button>
-  <div class="panel-cat" id="pCat"></div>
-  <div class="panel-title" id="pTitle"></div>
-  <div class="panel-section">
-    <div class="panel-section-label">Jak o tym myślę</div>
-    <div class="panel-desc" id="pMeta"></div>
-  </div>
-  <div class="panel-section" id="pCasesSection">
-    <div class="panel-section-label">Doświadczenia</div>
-    <div id="pCases"></div>
-  </div>
-  <div class="panel-section" id="pArticlesSection" style="display:none">
-    <div class="panel-section-label">Powiązane artykuły</div>
-    <div id="pArticles"></div>
-  </div>
-  <div class="panel-section">
-    <div class="panel-section-label">Połączenia</div>
-    <div class="panel-connections" id="pConns"></div>
-  </div>
-</div>
-
-<div class="legend">
-  <div class="legend-item"><div class="legend-dot" style="background:#4a8c5c"></div>DNA</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#4a7fb5"></div>Biznesy</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#b5854a"></div>Skills</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#b5594a"></div>Misja</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#8a6b9e"></div>Meta</div>
-</div>
-
-<div class="hint">
-  drag = obróć · scroll = zoom<br>
-  klik = szczegóły
-</div>
-
-<canvas id="c" role="img" aria-label="Interaktywna mapa kompetencji i doświadczeń"></canvas>
-</main>
-
-<script>
 // ═══════════════════════════════════════
-// CATEGORIES - deeper palette for white bg
+// CATEGORIES - muted palette (VV-compatible)
 // ═══════════════════════════════════════
 var CATS = {
-  dna:    { color: [74,140,92],  hex: '#4a8c5c', label: 'DNA' },
-  biznes: { color: [74,127,181], hex: '#4a7fb5', label: 'BIZNESY' },
-  skill:  { color: [181,133,74], hex: '#b5854a', label: 'UMIEJĘTNOŚCI' },
-  misja:  { color: [181,89,74],  hex: '#b5594a', label: 'MISJA' },
-  meta:   { color: [138,107,158],hex: '#8a6b9e', label: 'META' }
+  dna:    { color: [61,122,75], hex: '#3d7a4b', label: 'DNA' },
+  biznes: { color: [44,106,158], hex: '#2c6a9e', label: 'BIZNESY' },
+  skill:  { color: [221,66,9], hex: '#dd4209', label: 'UMIEJĘTNOŚCI' },
+  misja:  { color: [161,47,69], hex: '#a12f45', label: 'MISJA' },
+  meta:   { color: [111,90,140], hex: '#6f5a8c', label: 'META' }
 };
 
 // ═══════════════════════════════════════
@@ -408,13 +28,13 @@ var nodes = [
   { id:'neuca',    label:'NEUCA',                   cat:'biznes', size:24, meta:'3800 aptek. 60 handlowców. 200 telesales. Jak się zarządza czymś takim? Systemami.', cases:['Dyrektor Rozwoju i Strategii 2007-13','Sieć "Świat Zdrowia" ~1200 aptek','PMO, MBO, strategia dla zarządu'] },
   { id:'pelion',   label:'Pelion\nDOZ',             cat:'biznes', size:20, meta:'Pierwsza apteka internetowa w PL. 2003. IE6. Flash. Ale działało.', cases:['doz.pl/apteka - 1. apteka internetowa w PL','Sprzęt rehabilitacyjny w aptekach → +25%'] },
   { id:'mojafarm', label:'Moja\nFarmacja',          cat:'biznes', size:17, meta:'CEO. Portugalski VC. 5 spółek. +33% marży w 12 miesięcy. Potem VC zmienił zdanie. Classic.', cases:['+12,7% sprzedaży w 12 mies.','+33,3% marży brutto','Lean Startup, budżet online'] },
-  { id:'rmcons',   label:'RM Consulting\nDeloitte', cat:'biznes', size:17, meta:'Audyty, restrukturyzacje, M&A. Dla Deloitte. Mówię to szeptem.', cases:['Audyty organizacyjne','Restrukturyzacje i M&A','Optymalizacja modeli biznesowych'] },
+  { id:'rmcons',   label:'RM\nConsulting', cat:'biznes', size:17, meta:'Audyty, restrukturyzacje, M&A. Dla Deloitte prowadziłem projekty doradcze.', cases:['Audyty organizacyjne','Restrukturyzacje i M&A','Optymalizacja modeli biznesowych'] },
 
   // Umiejętności
   { id:'analizabiz', label:'Analiza\nbiznesowa',      cat:'skill', size:32, meta:'Tłumaczę między biznesem a kodem. Oba uważają że ten drugi jest niekompetentny. Moja robota to most.', cases:['INEOGroup: specyfikacje iXPOS','NEUCA: analiza portfolio aptek'] },
   { id:'pm',         label:'Zarządzanie\nprojektami',  cat:'skill', size:32, meta:'Plan jest ważny. Ale najważniejsze narzędzie to telefon i umiejętność powiedzenia "nie".', cases:['INEOGroup: PM migracji systemu','NEUCA: PMO, portfel projektów','Pelion: koordynacja e-commerce'] },
   { id:'systemy',    label:'Systemy\nzarządzania',     cat:'skill', size:34, meta:'OKR, BSC, MBO. 90% ludzi myli OKR z listą zadań. System to nie narzędzie - to sposób myślenia.', cases:['NEUCA: OKR/MBO dla 3800 aptek','Concept: procesy operacyjne','Moja Farmacja: budżet od zera'] },
-  { id:'strategia',  label:'Consulting\nstrategiczny',  cat:'skill', size:26, meta:'Strategia to nie slajdy które zbierają kurz. To decyzje + plan + egzekucja. W tej kolejności.', cases:['RM Consulting / Deloitte','Moja Farmacja: strategia dla VC'] },
+  { id:'strategia',  label:'Consulting\nstrategiczny',  cat:'skill', size:26, meta:'Strategia to nie slajdy które zbierają kurz. To decyzje + plan + egzekucja. W tej kolejności.', cases:['RM Consulting: projekty doradcze dla Deloitte','Moja Farmacja: strategia dla VC'] },
   { id:'procesy',    label:'Zarządzanie\nprocesowe',    cat:'skill', size:24, meta:'Proces to nie biurokracja. To powtarzalność bez geniusza. Jeśli zależy od jednej osoby - nie proces.', cases:['Concept: standaryzacja operacji','NEUCA: procesy sieciowe'] },
   { id:'catman',     label:'Category\nManagement',      cat:'skill', size:20, meta:'Kategoria to nie półka. To strategia asortymentowa która decyduje o rentowności całej sieci.', cases:['Pelion: sprzęt rehab w aptekach → +25%'] },
   { id:'marketing',  label:'Marketing\nstrategiczny',   cat:'skill', size:20, meta:'Marketing to nie reklama. To obietnica którą firma składa rynkowi. A potem musi dotrzymać.', cases:['NEUCA: budżet, 200 telesales, pozycjonowanie marek'] },
@@ -506,7 +126,7 @@ nodes.forEach(function(n) { adj[n.id] = new Set(); });
 edges.forEach(function(e) { adj[e.a].add(e.b); adj[e.b].add(e.a); });
 
 // ═══════════════════════════════════════
-// 3D SPHERE LAYOUT
+// 3D SPHERE LAYOUT (Fibonacci)
 // ═══════════════════════════════════════
 var SPHERE_R = 320;
 
@@ -529,7 +149,11 @@ var sorted = nodes.slice().sort(function(a,b) {
   return b.size - a.size;
 });
 var positions = fibSphere(sorted.length, SPHERE_R);
-sorted.forEach(function(n, i) { n.x = positions[i].x; n.y = positions[i].y; n.z = positions[i].z; });
+sorted.forEach(function(n, i) {
+  n.x = positions[i].x;
+  n.y = positions[i].y;
+  n.z = positions[i].z;
+});
 
 // ═══════════════════════════════════════
 // CANVAS
@@ -554,7 +178,7 @@ window.addEventListener('resize', resize);
 var rotX = -0.3, rotY = 0.4;
 var autoRotY = 0;
 var COMPACT = Math.min(W, H) < 700;
-var zoom = COMPACT ? Math.max(0.45, Math.min(1, Math.min(W, H) / 760)) : 1;
+var zoom = COMPACT ? Math.max(0.45, Math.min(1, Math.min(W, H) / 880)) : 1;
 var isDrag = false, lastMX, lastMY, dragStartMX, dragStartMY;
 var hovered = null;
 var activeFilter = null;
@@ -584,7 +208,9 @@ canvas.addEventListener('mousedown', function(e) {
 window.addEventListener('mouseup', function(e) {
   if (isDrag && dragStartMX !== undefined) {
     var dx = Math.abs(e.clientX - dragStartMX) + Math.abs(e.clientY - dragStartMY);
-    if (dx < 5 && hovered) openPanel(hovered);
+    if (dx < 5 && hovered) {
+      openPanel(hovered);
+    }
   }
   isDrag = false;
   canvas.style.cursor = hovered ? 'pointer' : 'grab';
@@ -611,7 +237,7 @@ canvas.addEventListener('wheel', function(e) {
 // ═══════════════════════════════════════
 // INPUT - touch
 // ═══════════════════════════════════════
-var touchStartDist, touchStartZoom;
+var touchStartX, touchStartY, touchStartDist, touchStartZoom;
 
 canvas.addEventListener('touchstart', function(e) {
   if (e.touches.length === 1) {
@@ -665,11 +291,12 @@ function hitTest(mx, my) {
   nodes.forEach(function(n) {
     if (activeFilter && n.cat !== activeFilter) return;
     var p = project(n.x, n.y, n.z);
-    var r = Math.max(n.size * p.scale * 0.06, 8);
+    var r = Math.max(n.size * p.scale * 0.2, 8);
     var dx = mx - p.sx, dy = my - p.sy;
     var dist = dx*dx + dy*dy;
     if (dist < (r + 15) * (r + 15) && dist < closestDist) {
-      closestDist = dist; hovered = n;
+      closestDist = dist;
+      hovered = n;
     }
   });
   canvas.style.cursor = hovered ? 'pointer' : 'grab';
@@ -680,9 +307,11 @@ function hitTest(mx, my) {
 // ═══════════════════════════════════════
 function setFilter(cat) {
   activeFilter = cat;
+  // Desktop filters
   document.querySelectorAll('.topbar-filters button').forEach(function(b) { b.classList.remove('active'); });
   var desktopBtn = document.getElementById(cat ? 'f-'+cat : 'f-all');
   if (desktopBtn) desktopBtn.classList.add('active');
+  // Mobile filters
   document.querySelectorAll('.mobile-filters button').forEach(function(b) { b.classList.remove('active'); });
   var mobileBtn = document.querySelector('.mobile-filters button[data-f="'+(cat||'all')+'"]');
   if (mobileBtn) mobileBtn.classList.add('active');
@@ -732,10 +361,12 @@ function openPanel(node) {
 
   var connsEl = document.getElementById('pConns');
   connsEl.innerHTML = '';
-  Array.from(adj[node.id]).forEach(function(id) {
+  var connected = Array.from(adj[node.id]);
+  connected.forEach(function(id) {
     var n = nodes.find(function(nn) { return nn.id === id; });
     if (!n) return;
-    var tag = document.createElement('div');
+    var tag = document.createElement('button');
+    tag.type = 'button';
     tag.className = 'panel-conn-tag';
     tag.textContent = n.label.replace('\n',' ');
     tag.onclick = function() { openPanel(n); };
@@ -753,20 +384,21 @@ function closePanel() {
 }
 
 // ═══════════════════════════════════════
-// RENDER - white theme
+// RENDER
 // ═══════════════════════════════════════
 var t = 0;
+var CALM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function render() {
   t += 0.005;
-  if (!isDrag) autoRotY += 0.0008;
+  if (!isDrag && !panelOpen && !CALM) autoRotY += 0.0008;
 
   ctx.clearRect(0, 0, W, H);
 
-  // BG - white with subtle warm radial
+  // BG - subtle radial from VV ink
   var bg = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.6);
-  bg.addColorStop(0, '#fafafa');
-  bg.addColorStop(1, '#f5f5f7');
+  bg.addColorStop(0, '#ffffff');
+  bg.addColorStop(1, '#f3f0e7');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
@@ -777,9 +409,13 @@ function render() {
              x:n.x, y:n.y, z:n.z, sx:p.sx, sy:p.sy, scale:p.scale, zp:p.z };
   });
 
+  // Sort by z (painter's algorithm)
   projected.sort(function(a, b) { return b.zp - a.zp; });
 
-  function isActive(n) { return !activeFilter || n.cat === activeFilter; }
+  function isActive(n) {
+    if (!activeFilter) return true;
+    return n.cat === activeFilter;
+  }
   function isConnected(n) {
     if (!hovered && !selectedNode) return false;
     var ref = hovered || selectedNode;
@@ -795,24 +431,26 @@ function render() {
 
     var pa = project(na.x, na.y, na.z);
     var pb = project(nb.x, nb.y, nb.z);
-    if (!isActive(na) && !isActive(nb)) return;
+    var aAct = isActive(na), bAct = isActive(nb);
+    if (!aAct && !bAct) return;
 
     var ref = hovered || selectedNode;
     var edgeHL = ref && (e.a === ref.id || e.b === ref.id);
 
     if (hasHighlight && !edgeHL) {
-      ctx.globalAlpha = 0.04;
-      ctx.strokeStyle = '#999';
+      ctx.globalAlpha = 0.03;
+      ctx.strokeStyle = '#1b1b18';
       ctx.lineWidth = 0.5;
     } else if (edgeHL) {
-      ctx.globalAlpha = 0.5 + Math.sin(t * 4) * 0.1;
-      ctx.strokeStyle = CATS[na.cat].hex;
-      ctx.lineWidth = e.s * 1.2;
+      var col = CATS[na.cat].hex;
+      ctx.globalAlpha = 0.4 + Math.sin(t * 4) * 0.1;
+      ctx.strokeStyle = col;
+      ctx.lineWidth = e.s * 1;
     } else {
       var avgZ = (pa.z + pb.z) / 2;
       var depth = 1 - (avgZ + SPHERE_R) / (SPHERE_R * 2);
-      ctx.globalAlpha = 0.06 + depth * 0.1;
-      ctx.strokeStyle = '#aaa';
+      ctx.globalAlpha = 0.07 + depth * 0.16;
+      ctx.strokeStyle = '#4a4a42';
       ctx.lineWidth = e.s * 0.5;
     }
 
@@ -830,19 +468,20 @@ function render() {
     var isHov = hovered && n.id === hovered.id;
     var isSel = selectedNode && n.id === selectedNode.id;
     var col = CATS[n.cat].color;
+    var hex = CATS[n.cat].hex;
 
     var depth = 1 - (n.zp + SPHERE_R) / (SPHERE_R * 2);
-    var r = n.size * n.scale * 0.065 * (isHov ? 1.15 : 1);
+    var r = n.size * n.scale * 0.2 * (isHov ? 1.15 : 1);
 
     var alpha = 1;
-    if (!active) alpha = 0.06;
-    else if (hasHighlight && !connected && !isHov) alpha = 0.12;
-    else alpha = 0.3 + depth * 0.7;
+    if (!active) alpha = 0.05;
+    else if (hasHighlight && !connected && !isHov) alpha = 0.1;
+    else alpha = 0.25 + depth * 0.75;
 
-    // Glow (softer on white)
+    // Glow
     if (alpha > 0.2) {
       var glow = ctx.createRadialGradient(n.sx, n.sy, r*0.3, n.sx, n.sy, r*2.5);
-      glow.addColorStop(0, 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * (isHov ? 0.15 : 0.06))+')');
+      glow.addColorStop(0, 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * (isHov ? 0.25 : 0.08))+')');
       glow.addColorStop(1, 'rgba('+col[0]+','+col[1]+','+col[2]+',0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -850,32 +489,32 @@ function render() {
       ctx.fill();
     }
 
-    // Circle fill (slightly more opaque on white)
+    // Circle fill
     ctx.beginPath();
     ctx.arc(n.sx, n.sy, r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * (isHov ? 0.35 : 0.12))+')';
+    ctx.fillStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * (isHov ? 0.55 : 0.24))+')';
     ctx.fill();
 
     // Circle stroke
-    ctx.strokeStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * (isHov ? 0.85 : 0.45))+')';
+    ctx.strokeStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * (isHov ? 1 : 0.8))+')';
     ctx.lineWidth = (isHov || isSel ? 1.5 : 1) * Math.max(n.scale * 0.8, 0.5);
     ctx.stroke();
 
     // Center dot
     if (alpha > 0.15) {
       ctx.beginPath();
-      ctx.arc(n.sx, n.sy, Math.max(1.5, r * 0.18), 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * 0.8)+')';
+      ctx.arc(n.sx, n.sy, Math.max(1.5, r * 0.3), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba('+col[0]+','+col[1]+','+col[2]+','+(alpha * 0.85)+')';
       ctx.fill();
     }
 
-    // Label - dark text on white
+    // Label
     if (alpha > 0.15 && n.scale * zoom > 0.25 && (!COMPACT || n.size >= 24 || isHov || isSel)) {
       var lines = n.label.split('\n');
       var fontSize = Math.max(11, Math.min(15, n.size * n.scale * 0.045 * (isHov ? 1.1 : 1)));
-      ctx.font = (isHov ? '600 ' : '400 ') + fontSize + 'px -apple-system, system-ui, sans-serif';
+      ctx.font = (isHov ? '700 ' : '560 ') + fontSize + 'px A, Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(29,29,31,'+(alpha * (isHov ? 0.9 : 0.55))+')';
+      ctx.fillStyle = 'rgba(27,27,24,'+(alpha * (isHov ? 1 : 0.88))+')';
 
       lines.forEach(function(line, i) {
         var yoff = r + (12 + i * (fontSize + 2));
@@ -900,6 +539,3 @@ document.querySelectorAll('[data-filter]').forEach(function (b) {
 });
 document.querySelectorAll('[data-close-panel]').forEach(function (b) { b.addEventListener('click', closePanel); });
 render();
-</script>
-</body>
-</html>

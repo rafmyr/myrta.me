@@ -8,7 +8,19 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.myrta\.me [NC]
 RewriteRule ^(.*)$ https://myrta.me/$1 [L,R=301]
 
-# Seria AI jest publiczna od 17.08.2026; usunięto wygasłe reguły czasowe.
+# Jasna wersja mapy: od v110 mapa.html jest jasna, stary adres prowadzi do niej.
+RewriteRule ^mapa-light\.html$ /mapa.html [L,R=301]
+
+# Angielskie wersje mają od v110 własne adresy. Stare linki ?lang=en prowadzą do nich.
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+RewriteRule ^(index\.html)?$ /en.html? [L,R=301]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+RewriteRule ^(art-(?!ai-)[a-z0-9-]+\.html)$ /en-$1? [L,R=301]
+RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+RewriteRule ^orpr/(index\.html)?$ /orpr/en.html? [L,R=301]
+
+AddType text/vcard .vcf
+AddType font/woff2 .woff2
 
 # Security headers
 <IfModule mod_headers.c>
@@ -17,7 +29,7 @@ RewriteRule ^(.*)$ https://myrta.me/$1 [L,R=301]
     Header set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
     Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-Nx2uQ7G3a8Mw5+6EVHvt+rJ/KCB9R1HPqWlcqEiVA9E=' 'sha256-H4pANOpduJ2K1x5Vu1ex042i0UTFQPSslbqTUs80YBk=' 'sha256-ldKrFFYU3G8LjQh1Rs0pxySPnWB8GcSw2zLJBJ/+6Bk=' 'sha256-rYILEocFwCe/Pq3EQat2dVffjWrnZQDJExN+UOM4sPg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-rYILEocFwCe/Pq3EQat2dVffjWrnZQDJExN+UOM4sPg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 </IfModule>
 
 # Cache static assets (images, CSS, JS)
@@ -31,6 +43,8 @@ RewriteRule ^(.*)$ https://myrta.me/$1 [L,R=301]
     ExpiresByType text/html "access plus 1 hour"
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
 # Enable gzip compression

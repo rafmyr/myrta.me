@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/lang.js?v=110" data-lang="pl" data-url="./"></script>
+<title>ORPR: an open process standard for retail - Rafał Myrta</title>
+<meta name="theme-color" content="#fcfbf7">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="description" content="ORPR (Open Retail Process Reference): an open process standard for retail. 74 processes in 22 areas, one definition each, for people and AI agents.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://myrta.me/orpr/en.html">
+<link rel="alternate" hreflang="pl" href="https://myrta.me/orpr/">
+<link rel="alternate" hreflang="en" href="https://myrta.me/orpr/en.html">
+<link rel="alternate" hreflang="x-default" href="https://myrta.me/orpr/">
+<meta property="og:title" content="ORPR: an open process standard for retail - Rafał Myrta">
+<meta property="og:description" content="ORPR (Open Retail Process Reference): an open process standard for retail. 74 processes in 22 areas, one definition each, for people and AI agents.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://myrta.me/orpr/en.html">
+<meta property="og:site_name" content="Rafał Myrta">
+<meta property="og:image" content="https://myrta.me/og/orpr-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ORPR: an open process standard for retail - Rafał Myrta">
+<meta name="twitter:description" content="ORPR (Open Retail Process Reference): an open process standard for retail. 74 processes in 22 areas, one definition each, for people and AI agents.">
+<meta name="twitter:image" content="https://myrta.me/og/orpr-en.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "ORPR - Open Retail Process Reference",
+  "alternateName": "Open reference standard for retail processes",
+  "url": "https://orpr.dev",
+  "mainEntityOfPage": "https://myrta.me/orpr/en.html",
+  "version": "0.1",
+  "datePublished": "2026-09-04",
+  "inLanguage": [
+    "pl",
+    "en"
+  ],
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "author": {
+    "@type": "Person",
+    "name": "Rafał Myrta",
+    "url": "https://myrta.me"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Rafał Myrta",
+    "url": "https://myrta.me"
+  },
+  "about": [
+    "Retail operations",
+    "Business process reference architecture",
+    "AI agents",
+    "Retail IT systems"
+  ]
+}
+</script>
+<link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/press.css?v=110">
+<script src="../assets/artykul.js?v=110" defer></script>
+</head>
+<body><header><a class="logo" href="../en.html">Rafał Myrta</a><a class="desk" href="../en.html#praca">Work with me</a><a class="desk" href="../articles.html">Articles</a><a class="contact" href="../en.html#kontakt">Contact</a><a href="./" hreflang="pl">PL</a></header><main id="main-content"><div class="bar"></div><div class="feature orprhero"><div><div class="kicker">Open standard · ORPR v0.1 · September 2026</div><h1>Retail had no shared language for its processes. So I wrote one.</h1><p class="lead">ORPR (Open Retail Process Reference) is an open, versioned dictionary of retail processes. Each process has one definition, the same for a person, an integrator and an AI agent. The standard is public, freely licensed and available at <a href="https://orpr.dev/en" target="_blank" rel="noopener">orpr.dev</a>.</p></div></div>
+<div class="labels"><div><b>74</b><span>processes, one definition each</span></div><div><b>22</b><span>areas: 8 business flows and 14 shared processes</span></div><div><b>160</b><span>regulatory requirements bound to 66 processes</span></div><div><b>6</b><span>business model profiles, from a single store to a marketplace</span></div></div>
+<div class="linkrow"><a class="more" href="https://orpr.dev/en/mapa" target="_blank" rel="noopener">Process map ↗</a><a class="more" href="https://orpr.dev/en/proces/CAT-02" target="_blank" rel="noopener">Card CAT-02 "From Price to Checkout" ↗</a><a class="more" href="https://orpr.dev/api/orpr" target="_blank" rel="noopener">JSON API ↗</a><a class="more" href="https://orpr.dev/llms-full.txt" target="_blank" rel="noopener">Whole standard in one file ↗</a></div>
+<div class="read"><aside><details open><summary class="kicker">In this article</summary><a href="#s1">Where it came from</a><a href="#s2">What is inside</a><a href="#s3">Who it is for</a><a href="#s4">How it was built</a><a href="#s5">ORPR and the regulatory matrix</a><a href="#s6">What comes next</a><a href="#s7">Writing around ORPR</a></details></aside><article class="article-body"><h2 id="s1">Where it came from</h2>
+          <p>Logistics has SCOR. Telecoms have eTOM. When two companies in those industries say "goods receipt" or "service activation", they mean the same thing. Retail has no widely adopted, open process model like that. Every chain, every software vendor and every integrator carries its own dictionary in its head. It usually surfaces during implementation, when the customer's "order" ends in a different place than the vendor's "order".</p>
+          <p>I ran into this from an unusual angle. I run system projects for pharmacy chains using Spec-Driven Development: specification and tests come before code, and the code is written by AI agents under my supervision. An agent is a superb executor and a terrible interpreter. To write a pricing module well, it needs an unambiguous answer: who owns the price, where the offer ends and the checkout begins, what exactly enters and leaves the process. I looked for a ready standard to base those answers on. There was none. So I wrote one.</p>
+          <p>There is a second layer. Knowledge of how a store, a pharmacy and a wholesaler really work is not in textbooks. It sits in the heads of people who ran such businesses for years: I managed chains from a dozen to 3,800 locations, and today I implement systems for retail chains. ORPR writes that knowledge down in a form that can be read, checked, cited and handed to a program as a reference point. Experience without such a form is an anecdote. With it, it becomes a standard.</p>
+
+          <h2 id="s2">What is inside</h2>
+          <ul class="orpr-list">
+            <li><strong>Process map:</strong> 74 processes in 22 areas, with a clear line between business flows (purchasing, offer, sales, returns and so on) and shared processes (master data, stock, finance, compliance).</li>
+            <li><strong>Process card:</strong> goal, inputs, outputs, owner, consumer and handovers to other processes. One structure for all 74 cards. Six cards are released in full, 68 as reviewed public summaries.</li>
+            <li><strong>Handovers:</strong> 16 confirmed connections between processes, the places where one process hands its result to another. That is where implementations usually go wrong.</li>
+            <li><strong>Regulatory layer:</strong> 160 legal requirements bound to 66 processes. Not legal advice, but a controlled projection: the analyst sees which processes a regulation touches before starting to design.</li>
+            <li><strong>Business model profiles:</strong> six variants, from a single store to a marketplace, stating which processes are mandatory in each model.</li>
+            <li><strong>Access for people and machines:</strong> the website, an open JSON API with no keys, llms.txt files for language models, JSON-LD data. The release carries SHA-256 checksums, so you can verify that what you read is what I published.</li>
+            <li><strong>Licences:</strong> content CC BY-SA 4.0, code Apache-2.0. Use it and build on it. One condition: name the source.</li>
+          </ul>
+
+          <p>This is what a card looks like. Process CAT-02 is one of the most frequent points of dispute between a chain and its software vendor:</p>
+          <div class="orpr-card">
+            <div class="orpr-card-id">CAT-02 · full card · release 1.0</div>
+            <div class="orpr-card-title">From Price to Checkout</div>
+            <dl>
+              <dt>Goal</dt><dd>The price on the receipt is the price approved for this location, this moment and this item.</dd>
+              <dt>Input</dt><dd>Approved item price.</dd>
+              <dt>Output</dt><dd>Checkout operating price.</dd>
+              <dt>Owner</dt><dd>Offer.</dd>
+              <dt>Consumer</dt><dd>Checkout.</dd>
+            </dl>
+          </div>
+          <p>Five lines. But once a chain and a vendor sign a contract underneath them, half of the later arguments about "whose fault was that" disappear.</p>
+
+          <h2 id="s3">Who it is for</h2>
+          <div class="orpr-uses">
+            <div class="orpr-use"><div class="orpr-use-title">Retail chain management</div><div class="orpr-use-desc">You are implementing a new system or switching vendors. Contract scope, acceptance tests and the "what has to work" list rest on one process map, not on a salesperson's slide deck.</div></div>
+            <div class="orpr-use"><div class="orpr-use-title">Software vendor, integrator</div><div class="orpr-use-desc">You map your system onto the standard and see at once which processes you cover fully, partly or not at all. The conversation with the customer starts from the gaps.</div></div>
+            <div class="orpr-use"><div class="orpr-use-title">Teams building AI agents</div><div class="orpr-use-desc">The agent gets a stable reference: process identifiers, owners, boundaries. The llms.txt file and the API exist so it does not have to guess what "return" means.</div></div>
+          </div>
+
+          <h2 id="s4">How it was built</h2>
+          <p>Most of the standard's text was written by AI agents. All the decisions are mine. The way of working is the one I use in client projects, except this time the product is a standard:</p>
+          <ul class="orpr-list">
+            <li>Specification before content. The card structure, notation rules and acceptance criteria came first. The cards came after.</li>
+            <li>Agents as authors, a human as owner. I personally went through all 68 cards. Each carries my verdict, not the model's.</li>
+            <li>Independent review by a different model. Text written by one model is reviewed by another, from a different family, in "verdict, weak points, alternative" mode. A model rarely sees its own mistakes. It sees other people's very well.</li>
+            <li>Quality gates and frozen control tools. Automated consistency tests across the register, the map and the cards. A change in a control tool requires a numbered exception written down before the code.</li>
+            <li>A decision log with rejected options. Every notation decision records what I chose, what I rejected and why. A year from now I will know why the map looks the way it does.</li>
+            <li>Clean source. There is not a single client document in the standard. The domain knowledge is mine, the form is open.</li>
+          </ul>
+
+          <h2 id="s5">ORPR and the regulatory matrix</h2>
+          <p>Earlier I built a <a href="../art-ai-zrodlo-prawdy.html">matrix of 361 regulatory requirements</a> for pharmacy systems: what a system must do because the law says so. ORPR answers a different question: how to cut retail processes and who owns which one. They are two layers of the same construction, built for one purpose: so that a system specification for a retail chain starts from the process and the regulation, not from a feature list. The matrix says "you must", ORPR says "where and who".</p>
+
+          <h2 id="s6">What comes next</h2>
+          <p>The standard is released. All 74 processes, their boundaries and handovers carry a closed owner verdict, the register and the map are frozen, and the release ships with SHA-256 checksums. Six cards are published in full, the remaining 68 as public summaries. The summary concerns the form of publication; the content of the cards is complete.</p>
+          <p>What the standard does not have yet is market verification. The construction is finished and coherent, but only its use in real chains and at real software vendors will show what deserves tightening in the next release. That is why the number is 0.1 and not 1.0.</p>
+          <p>The standard is open to public review. If you run a chain, build systems or agents for one, and want to test the map against your own processes, get in touch. Early adopters get the most: their remarks go into version 0.2.</p>
+
+          <h2 id="s7">Writing around ORPR</h2>
+          <p>A series of four articles: where the standard came from, what it changes in the economics of retail, how to run a company whose decisions are executed by agents, and what companies will pay experts for.</p>
+          <ul class="orpr-list">
+            <li><a href="../en-art-orpr-doswiadczenie-w-standard.html">How I turned experience into ORPR</a>. Why retail needs a shared process dictionary and how it is built: outcome, boundaries, invariants and the questions still to be settled.</li>
+            <li><a href="../en-art-orpr-mniej-pracy-w-handlu.html">Retail will have to generate less work. AI will not do that calculation for us</a>. The labour intensity of the offer as a line in the commercial calculation, not a side effect of the next promotion.</li>
+            <li><a href="../en-art-orpr-kto-zarzadza-firma-agentow.html">Who will run a company where the decisions are executed by AI agents?</a> Available stock versus committed stock: how three correctly working systems together fail the customer.</li>
+            <li><a href="../en-art-orpr-wartosc-eksperta.html">What will we pay experts for, once AI can prepare the analysis?</a> What the client pays for once a model can prepare the analysis. The three abilities that remain.</li>
+          </ul>
+
+          <div class="orpr-cta">
+            <p>Want to base a project on ORPR, or test the standard against your organisation?</p>
+            <a href="../en.html#kontakt" class="btn">Write to me</a>
+            <a href="https://orpr.dev/en" target="_blank" rel="noopener" class="btn">Open orpr.dev</a>
+          </div><p class="article-sources">Attribution: ORPR, Rafał Myrta, 2026, <a href="https://myrta.me/orpr/">myrta.me/orpr</a>. Content under CC BY-SA 4.0, code under Apache-2.0. The regulatory layer supports analysis and design; it is not legal advice.</p></article></div></main><footer><a href="../en.html">← Rafał Myrta</a><a href="https://linkedin.com/in/rafalmyrta">LinkedIn</a><a href="mailto:rafal@myrta.me">rafal@myrta.me ↗</a></footer></body>
+</html>
