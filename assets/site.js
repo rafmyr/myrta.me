@@ -64,12 +64,27 @@
       });
     }
 
+    // Polska typografia: jednoliterowe spójniki i tysiące nie zostają same na końcu wiersza.
+    function bindShortWords(lang) {
+      if (!main) return;
+      const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.parentElement.closest('script, style')) continue;
+        const polish = lang === 'pl' && !node.parentElement.closest('[lang="en"]:not(html), .lang-only-en');
+        const bound = (polish ? node.data.replace(/(^|[\s(„])([aiouwz]) (?=\S)/gi, '$1$2\u00a0') : node.data).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+          .replace(/click-and-collect/g, 'click\u2011and\u2011collect').replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060');
+        if (bound !== node.data) node.data = bound;
+      }
+    }
+
     function synchronize() {
       const lang = document.documentElement.lang === 'en' ? 'en' : 'pl';
       document.querySelectorAll('[data-pl][data-en]').forEach(element => {
         if (!element.classList.contains('stat-num')) element.textContent = element.dataset[lang];
       });
       const navLabels = {
+        '#wspolpraca': ['Współpraca', 'Work with me'],
         '#about': ['O mnie', 'About'], '#kompetencje': ['Kompetencje', 'Competencies'],
         '#projekty': ['Projekty', 'Projects'], '#standardy': ['Standardy', 'Standards'],
         '#artykuly': ['Artykuły', 'Articles'], '#kontakt': ['Kontakt', 'Contact']
@@ -100,6 +115,7 @@
         } else return;
         anchor.href = url.pathname + url.search + url.hash;
       });
+      bindShortWords(lang);
     }
     // Podstrony (artykuły, /orpr/): język z ?lang, tytuł z data-title-*, przełącznik. index.html robi to w home.js.
     const root = document.documentElement;

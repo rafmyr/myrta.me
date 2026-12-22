@@ -34,3 +34,17 @@ main:focus { outline: none; }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* v108: podstrony na tej samej osi i z tym samym menu co strona główna */
+a.nav-logo { color: var(--site-ink); text-decoration: none; }
+@media (min-width: 1101px) {
+  .nav-content { max-width: 980px; }
+  .nav-links a, .lang-toggle { font-size: 14px; }
+}
+.article-header { max-width: 720px; margin-left: auto; margin-right: auto; }
+.article-header h1 { text-wrap: balance; letter-spacing: -0.03em; }
+.article-lead { font-style: normal; text-wrap: pretty; }
+.article-body h2 { text-wrap: balance; }
+@media (min-width: 769px) { .article-header h1 { font-size: 44px; line-height: 1.12; } }
+/* Okładka: proporcje pliku, atrybut height nie może jej rozciągać */
+.book-cover img { height: auto; }

@@ -141,3 +141,92 @@ a { text-underline-offset: 3px; }
 .kontakt .section-header { font-size: clamp(36px, 4.6vw, 56px); letter-spacing: -0.03em; }
 .contact-address a, .contact-address { color: var(--gray); }
 @media (prefers-reduced-motion: reduce) { .projekt-item, .nav-links a::after, .pill-btn, .hero-cta { transition: none !important; } }
+
+/* ═══ v108: odświeżenie 22.12.2026 ═══ */
+
+/* Rytm: jedna wartość dla wszystkich sekcji, ciaśniej niż w v106 (dwie sekcje obok siebie dawały 208 px pustki) */
+main { font-variant-numeric: normal; }
+.stat-num, .std-stat-num, .projekt-fig-num { font-variant-numeric: tabular-nums; }
+@media (min-width: 769px) {
+  .offer, .about, .kompetencje, .orbit, .projekty, .standardy, .social-proof, .artykuly, .kontakt { padding-top: 72px; padding-bottom: 72px; }
+  .statement { padding-top: 88px; padding-bottom: 88px; margin: 32px 0; }
+}
+@media (max-width: 768px) {
+  .offer, .about, .kompetencje, .orbit, .projekty, .standardy, .social-proof, .artykuly, .kontakt { padding-top: 44px; padding-bottom: 44px; }
+  .statement { padding-top: 56px; padding-bottom: 56px; margin: 20px 0; }
+  .section-header, .about-title { font-size: 30px; }
+  .section-subtitle { font-size: 17px; margin-bottom: 28px; }
+  .hero-headline { font-size: clamp(38px, 11vw, 48px); letter-spacing: -0.035em; }
+}
+
+/* Nav */
+a.nav-logo { color: var(--ink); text-decoration: none; }
+
+/* Hero: konstelacja na całą szerokość ekranu, wygaszona pod tekstem i na krawędziach */
+.hero > .hero-canvas {
+  left: calc(50% - 50vw); right: auto; width: 100vw;
+  -webkit-mask-image: radial-gradient(ellipse 34% 44% at 50% 48%, transparent 55%, #000 125%), linear-gradient(#000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 34% 44% at 50% 48%, transparent 55%, #000 125%), linear-gradient(#000 70%, transparent);
+  mask-composite: intersect;
+}
+.hero::before { display: none; }
+.hero-headline { text-wrap: balance; }
+.hero-subtitle { text-wrap: balance; max-width: 680px; }
+.hero-secondary { display: inline-flex; align-items: center; min-height: 44px; margin-left: 24px; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--gray-light); text-underline-offset: 5px; }
+.hero-secondary:hover { text-decoration-color: var(--ink); }
+@media (max-width: 768px) {
+  .hero > .hero-canvas {
+    -webkit-mask-image: radial-gradient(ellipse 62% 46% at 50% 50%, transparent 70%, #000 130%), linear-gradient(#000 70%, transparent);
+    mask-image: radial-gradient(ellipse 62% 46% at 50% 50%, transparent 70%, #000 130%), linear-gradient(#000 70%, transparent);
+  }
+}
+@media (max-width: 480px) { .hero-secondary { display: flex; justify-content: center; margin: 8px 0 0; } }
+
+/* Kompetencje: AI jako jedyna karta, reszta jako lekka siatka */
+.kompetencje-grid { gap: 0; }
+.kompetencje-item { background: none; border: 0; border-top: 1px solid var(--gray-light); border-radius: 0; padding: 20px 0; }
+.kompetencje-item-featured { background: var(--card-bg); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 28px; margin-bottom: 24px; }
+.kompetencje-item-featured + .kompetencje-item { border-top: 0; }
+@media (hover: hover) { .kompetencje-item:hover, .projekt-item:hover { transform: none; box-shadow: none; border-color: var(--gray-light); } }
+@media (min-width: 769px) {
+  .kompetencje-grid { grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+  .kompetencje-item, .kompetencje-item-featured + .kompetencje-item { border-top: 1px solid var(--gray-light); padding: 24px 0 32px; }
+  .kompetencje-item-featured { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; align-items: baseline; border: 1px solid var(--hairline); padding: 32px; margin-bottom: 40px; }
+  .kompetencje-item-featured .kompetencje-title { margin: 0; }
+}
+
+/* Projekty: wynik na pierwszym planie, zamiast czterech szarych kart */
+.projekty > .projekty-list, .projekty-list { grid-template-columns: 1fr; gap: 0; }
+.projekt-item, .projekt-item:hover { background: none; border: 0; border-top: 1px solid var(--gray-light); border-radius: 0; padding: 28px 0; }
+.projekty > .projekty-list { border-bottom: 1px solid var(--gray-light); }
+.projekt-fig-num { display: block; font-size: 40px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+.projekt-fig-label { display: block; margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--gray); }
+.projekt-head { margin: 16px 0 8px; }
+.projekt-company { font-size: 14px; letter-spacing: 0; margin: 6px 0 0; }
+.projekt-desc { color: var(--ink-2); }
+.projekty-cta { text-align: center; margin-top: 32px; }
+.projekty-cta .hero-cta { margin-top: 0; }
+.projekty-more .projekt-company { margin-bottom: 10px; }
+@media (min-width: 769px) {
+  .projekty > .projekty-list > .projekt-item { display: grid; grid-template-columns: 3fr 4fr 5fr; gap: 40px; padding: 36px 0; }
+  .projekt-fig-num { font-size: 52px; }
+  .projekt-head { margin: 0; }
+  .projekty-more { grid-template-columns: 1fr 1fr; gap: 0 40px; }
+}
+
+/* Standardy: karty równej wysokości, link zawsze na dole */
+@media (min-width: 769px) { .standardy-grid { align-items: stretch; } }
+.std-item { display: flex; flex-direction: column; }
+.std-item .std-link { margin-top: auto; }
+.std-item.secondary .std-title { font-size: 20px; }
+.std-item.secondary .std-desc { font-size: 15px; }
+.std-stat-num { font-size: 28px; }
+
+/* Referencje: normalny polski cudzysłów w rozmiarze tekstu */
+.testimonial-quote::before, .testimonial-quote::after { font-size: inherit; line-height: inherit; vertical-align: baseline; margin: 0; color: inherit; }
+html[lang="en"] .testimonial-quote::before { content: "\201C"; }
+.testimonial-slide.lead .testimonial-quote, .statement-blockquote { text-wrap: balance; }
+
+@media (max-width: 1100px) { .nav-links { background: var(--white); backdrop-filter: none; } }
+@media (max-width: 380px) { .stat { padding: 0 8px; } .stat-num { font-size: 28px; } }

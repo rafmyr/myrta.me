@@ -6,8 +6,8 @@ const content = {
         heroHeadline: "Porządkuję firmy, które urosły szybciej niż ich struktura",
         heroSubtitle: "Strategia, procesy, wdrożenie, dziś także z agentami AI. Od kilkunastu do 3 800 lokalizacji: wszędzie ten sam wzór, inna skala.",
         aboutTitle: "Rozwijam firmy. Każda inna, podobny wzór.",
-        aboutP1: "Zarządzałem sieciami od kilkunastu do kilku tysięcy lokalizacji. Prowadziłem grupę kapitałową pięciu spółek dla portugalskiego funduszu. Analizowałem rynki, robiłem fuzje i przejęcia, samodzielnie i w zespołach Deloitte. Restrukturyzowałem firmy, których właściciele nie wiedzieli od czego zacząć. Z wykształcenia jestem farmaceutą, i to się przydaje częściej niż myślisz.",
-        aboutP2: "Dzisiaj pracuję na styku analizy biznesowej i zarządzania projektami. Wchodzę do firmy, rozkładam problem na części, buduję plan i pilnuję żeby się zrealizował. Nie jestem teoretykiem. Działam tam, gdzie strategia spotyka się z Excelem i ludźmi, którzy muszą ją wdrożyć.",
+        aboutP1: "Zarządzałem sieciami od kilkunastu do kilku tysięcy lokalizacji. Prowadziłem grupę kapitałową pięciu spółek dla portugalskiego funduszu. Analizowałem rynki, robiłem fuzje i przejęcia, samodzielnie i w zespołach Deloitte. Restrukturyzowałem firmy, których właściciele nie wiedzieli, od czego zacząć. Z wykształcenia jestem farmaceutą, i to się przydaje częściej niż myślisz.",
+        aboutP2: "Dzisiaj pracuję na styku analizy biznesowej i zarządzania projektami. Wchodzę do firmy, rozkładam problem na części, buduję plan i pilnuję, żeby się zrealizował. Nie jestem teoretykiem. Działam tam, gdzie strategia spotyka się z Excelem i ludźmi, którzy muszą ją wdrożyć.",
         aboutP3: "Większość problemów w firmach wygląda inaczej, ale działa tak samo: brak struktury, niejasne odpowiedzialności, decyzje podejmowane za późno. Widziałem to w sieciach handlowych, w startupach i w korporacjach. Dobra zmiana to taka, która sama się utrzymuje i doskonali w czasie.",
         aboutP4: "Najnowsze projekty prowadzę metodą Spec-Driven Development: specyfikacja i testy powstają przed kodem, a kod piszą agenci AI pod moim nadzorem. Tak zbudowałem między innymi macierz 361 wymagań regulacyjnych dla systemów aptecznych i ORPR, otwarty standard procesów dla handlu detalicznego. AI traktuję jak każdą wcześniejszą transformację, którą prowadziłem: to przebudowa procesów i ról, nie magia. Różnica jest taka, że tym razem wszystko dzieje się szybciej.",
         statementText: "Lubię firmy, które mają bałagan, bo to znaczy, że rosną. Nie wierzę w rewolucję, chyba że nie ma wyjścia. Zazwyczaj lepszy efekt dają małe zmiany robione konsekwentnie, które po roku dają efekt nie do poznania.",
@@ -25,13 +25,13 @@ const content = {
         mapaCardDesc: "Kompetencje, biznesy, projekty i misja tworzą jedną sieć powiązań. Obróć kulę, najedź na węzeł, kliknij: otworzy się pełna mapa.",
         mapaCardLink: "Otwórz pełną mapę →",
         projektyTitle: "Wybrane projekty",
-        proj1: { title: "Pierwsza apteka click-and-collect w Polsce", company: "Pelion / PGF S.A. · 2003", desc: "Wyzwanie: uruchomienie nowego kanału sprzedaży aptecznej. Moja rola: zaprojektowanie i wdrożenie doz.pl od zera. Rezultat: uruchomiona w 2003 roku apteka internetowa w modelu click-and-collect." },
-        proj2: { title: "Sieć partnerska i franczyzowa", company: "NEUCA S.A. · 2007–2013", desc: "Skala: około 3 800 aptek, 60 przedstawicieli terenowych i 200 osób w telesales. Moja rola: zarządzanie siecią i budowa strategii. Zakres wdrożenia: PMO, system MBO i marka własna, w tym sieć Świat Zdrowia." },
-        proj3: { title: "Turnaround grupy kapitałowej", company: "Moja Farmacja (portugalski VC) · 2014–2015", desc: "CEO grupy 5 spółek. W 12 miesięcy: sprzedaż +12,7%, marża brutto +33,3%. Wdrożyłem Lean Startup, zbudowałem system budżetowy online, zrestrukturyzowałem operacje." },
+        proj1: { fig: "2003", figLabel: "rok uruchomienia doz.pl", title: "Pierwsza apteka click-and-collect w Polsce", company: "Pelion / PGF S.A. · 2003", desc: "Wyzwanie: uruchomienie nowego kanału sprzedaży aptecznej. Moja rola: zaprojektowanie i wdrożenie doz.pl od zera. Rezultat: uruchomiona w 2003 roku apteka internetowa w modelu click-and-collect." },
+        proj2: { fig: "3 800", figLabel: "aptek w zarządzanej sieci", title: "Sieć partnerska i franczyzowa", company: "NEUCA S.A. · 2007–2013", desc: "Skala: około 3 800 aptek, 60 przedstawicieli terenowych i 200 osób w telesales. Moja rola: zarządzanie siecią i budowa strategii. Zakres wdrożenia: PMO, system MBO i marka własna, w tym sieć Świat Zdrowia." },
+        proj3: { fig: "+33,3%", figLabel: "marży brutto w 12 miesięcy", title: "Turnaround grupy kapitałowej", company: "Moja Farmacja (portugalski VC) · 2014–2015", desc: "CEO grupy 5 spółek. W 12 miesięcy: sprzedaż +12,7%, marża brutto +33,3%. Wdrożyłem Lean Startup, zbudowałem system budżetowy online, zrestrukturyzowałem operacje." },
         proj4: { title: "Nowa kategoria w sieci aptek", company: "Pelion / PGF S.A. · 2003–2007", desc: "Wprowadziłem sprzęt rehabilitacyjny jako nową kategorię produktową do ogólnopolskiej sieci aptek. Efekt: +25% rentowności kategorii. Pełny cykl od negocjacji z dostawcami po planogramy." },
         proj5: { title: "Prawo farmaceutyczne", company: "Związek Pracodawców Hurtowni Farmaceutycznych · 2007–2013", desc: "Prowadziłem projekt lobbingowy wpływający na kształt regulacji farmaceutycznych w Polsce. Praca na poziomie ministerstw i komisji parlamentarnych." },
         proj6: { title: "Konsulting niezależny", company: "RM Consulting / Deloitte · 2015–2021", desc: "Audyty organizacyjne, restrukturyzacje, optymalizacja modeli biznesowych. Firmy od kilkunastu do kilkuset osób. Praca samodzielna i w zespołach Deloitte." },
-        proj7: { title: "Macierz wymagań regulacyjnych dla systemów aptecznych", company: "Projekt własny · 2026", desc: "Problem: wymagania dla systemów aptecznych rozproszone w przepisach. Moja rola: specyfikacja i nadzór nad agentami AI. Rezultat: macierz 361 reguł, 1 083 scenariusze testowe i 122 karty źródłowe. To projekt własny i artefakt specyfikacyjny, nie wynik wdrożenia u klienta." },
+        proj7: { fig: "361", figLabel: "reguł w macierzy", title: "Macierz wymagań regulacyjnych dla systemów aptecznych", company: "Projekt własny · 2026", desc: "Problem: wymagania dla systemów aptecznych rozproszone w przepisach. Moja rola: specyfikacja i nadzór nad agentami AI. Rezultat: macierz 361 reguł, 1 083 scenariusze testowe i 122 karty źródłowe. To projekt własny i artefakt specyfikacyjny, nie wynik wdrożenia u klienta." },
         proj8: { title: "ORPR: otwarty standard procesów dla handlu detalicznego", company: "Projekt własny · orpr.dev · 2026", desc: "74 procesy w 22 obszarach, jedna definicja każdego, dla ludzi, integratorów i agentów AI. Warstwa regulacyjna, profile modeli biznesowych, otwarte API. Licencja CC BY-SA. Napisany z agentami AI, każda karta przyjęta osobiście." },
         standardyTitle: "Standardy",
         standardySubtitle: "Wiedza o rynku zapisana tak, żeby mógł z niej korzystać człowiek, system i agent AI. Otwarte, wersjonowane, do sprawdzenia.",
@@ -42,7 +42,7 @@ const content = {
         cpapText: "Od 2020 roku prowadzę CPAPblog.pl, największy w Polsce niezależny serwis o bezdechu sennym i terapii CPAP. Ponad 50 000 odwiedzin miesięcznie. Napisałem najbardziej kompleksową książkę o terapii CPAP w Polsce. Ale najważniejsze: dzięki blogowi tysiące osób dowiedziały się, że ich problem ma nazwę i rozwiązanie.",
         heroCTA: "Napisz o swoim wyzwaniu →",
         projektyCTA: "Masz podobny problem? Napisz →",
-        cpapMiniText: "Od 2020 roku prowadzę też <a href=\"https://cpapblog.pl\" target=\"_blank\" rel=\"noopener\">CPAPblog.pl</a> - największy w Polsce niezależny serwis o bezdechu sennym (50 000+ odwiedzin/mies.).<br>Napisałem <a href=\"ksiazka.html\">książkę</a> o terapii CPAP.",
+        cpapMiniText: "Od 2020 roku prowadzę też <a href=\"https://cpapblog.pl\" target=\"_blank\" rel=\"noopener\">CPAPblog.pl</a>, największy w Polsce niezależny serwis o bezdechu sennym (50 000+ odwiedzin/mies.).<br>Napisałem <a href=\"ksiazka.html\">książkę</a> o terapii CPAP.",
         artykulyTitle: "Artykuły",
         artykulySubtitle: "Piszę o strategii, zarządzaniu i transformacji AI w firmach, które działają w realnym świecie.",
         cyklTitle: "Seria: Doświadczenie, AI i zarządzanie firmą",
@@ -51,7 +51,7 @@ const content = {
         seriaTitle: "Seria: AI, procesy, transformacja",
         artOldTitle: "Strategia i zarządzanie",
         seriaNextPrefix: "Kolejny tekst serii: ",
-        seriaHint: "Dziesięć tekstów w kolejności czytania. Można wyrywkowo, ale numer 1 tłumaczy resztę.",
+        seriaHint: "Dziesięć tekstów w kolejności czytania. Można wyrywkowo, ale pierwszy tłumaczy resztę.",
         articles: ["Dział Rozwoju", "Właściciel: z operacji do strategii", "Dlaczego 80% wdrożeń się nie udaje", "Sieci małe vs duże", "Category Management", "Restrukturyzacja: Świat Zdrowia"],
         articlesDesc: ["Dlaczego każda firma powyżej 50 osób potrzebuje działu, którego jedynym zadaniem jest myślenie do przodu.", "Kiedy właściciel przestaje gasić pożary i zaczyna budować systemy.", "Nie chodzi o technologię. Chodzi o ludzi, którzy mają z nią pracować.", "Inne problemy, inne narzędzia, ten sam cel.", "Jak zarządzać asortymentem tak, żeby każdy metr półki zarabiał.", "Case study: jak uporządkować sieć 1 200 aptek."],
         kontaktTitle: "Kontakt",
@@ -85,13 +85,13 @@ const content = {
         mapaCardDesc: "Competencies, businesses, projects and mission form one network. Rotate the sphere, hover a node, click: the full map opens.",
         mapaCardLink: "Open the full map →",
         projektyTitle: "Selected projects",
-        proj1: { title: "First click-and-collect pharmacy in Poland", company: "Pelion / PGF S.A. · 2003", desc: "Challenge: launching a new pharmacy sales channel. My role: designing and implementing doz.pl from scratch. Result: an online click-and-collect pharmacy launched in 2003." },
-        proj2: { title: "Partner and franchise network", company: "NEUCA S.A. · 2007–2013", desc: "Scale: around 3,800 pharmacies, 60 field representatives and 200 telesales staff. My role: network management and strategy. Implementation scope: PMO, an MBO system and a private label, including the Świat Zdrowia network." },
-        proj3: { title: "Turnaround of holding company", company: "Moja Farmacja (Portuguese VC) · 2014–2015", desc: "CEO of 5 subsidiaries. In 12 months: sales +12.7%, gross margin +33.3%. I implemented Lean Startup, built an online budgeting system, restructured operations." },
+        proj1: { fig: "2003", figLabel: "the year doz.pl launched", title: "First click-and-collect pharmacy in Poland", company: "Pelion / PGF S.A. · 2003", desc: "Challenge: launching a new pharmacy sales channel. My role: designing and implementing doz.pl from scratch. Result: an online click-and-collect pharmacy launched in 2003." },
+        proj2: { fig: "3,800", figLabel: "pharmacies in the network", title: "Partner and franchise network", company: "NEUCA S.A. · 2007–2013", desc: "Scale: around 3,800 pharmacies, 60 field representatives and 200 telesales staff. My role: network management and strategy. Implementation scope: PMO, an MBO system and a private label, including the Świat Zdrowia network." },
+        proj3: { fig: "+33.3%", figLabel: "gross margin in 12 months", title: "Turnaround of holding company", company: "Moja Farmacja (Portuguese VC) · 2014–2015", desc: "CEO of 5 subsidiaries. In 12 months: sales +12.7%, gross margin +33.3%. I implemented Lean Startup, built an online budgeting system, restructured operations." },
         proj4: { title: "New category in pharmacy network", company: "Pelion / PGF S.A. · 2003–2007", desc: "I introduced rehabilitation equipment as a new product category in a nationwide pharmacy network. Result: +25% category profitability. Full cycle from supplier negotiations to planograms." },
         proj5: { title: "Pharmaceutical law", company: "Association of Pharmaceutical Wholesalers (ZPHF) · 2007–2013", desc: "I led a lobbying project influencing pharmaceutical regulations in Poland. Work at ministry and parliamentary commission level." },
         proj6: { title: "Independent consulting", company: "RM Consulting / Deloitte · 2015–2021", desc: "Organizational audits, restructuring, business model optimization. Companies from a dozen to several hundred employees. Independent work and Deloitte team collaboration." },
-        proj7: { title: "Regulatory requirements matrix for pharmacy systems", company: "Own project · 2026", desc: "Problem: pharmacy system requirements scattered across regulations. My role: specification and supervision of AI agents. Result: a matrix of 361 rules, 1,083 test scenarios and 122 source cards. This is an independent specification project, not a measured client implementation outcome." },
+        proj7: { fig: "361", figLabel: "rules in the matrix", title: "Regulatory requirements matrix for pharmacy systems", company: "Own project · 2026", desc: "Problem: pharmacy system requirements scattered across regulations. My role: specification and supervision of AI agents. Result: a matrix of 361 rules, 1,083 test scenarios and 122 source cards. This is an independent specification project, not a measured client implementation outcome." },
         proj8: { title: "ORPR: an open process standard for retail", company: "Own project · orpr.dev · 2026", desc: "74 processes in 22 areas, one definition each, for people, integrators and AI agents. Regulatory layer, business model profiles, open API. CC BY-SA licence. Written with AI agents, every card accepted personally." },
         standardyTitle: "Standards",
         standardySubtitle: "Market knowledge written down so that a person, a system and an AI agent can all use it. Open, versioned, verifiable.",
@@ -102,7 +102,7 @@ const content = {
         cpapText: "Since 2020 I run CPAPblog.pl, Poland's largest independent resource on sleep apnea and CPAP therapy. Over 50,000 visits per month. I wrote the most comprehensive book on CPAP therapy in Poland. But most importantly: thanks to the blog, thousands of people learned that their problem has a name and a solution.",
         heroCTA: "Tell me about your challenge →",
         projektyCTA: "Facing a similar challenge? Let\'s talk →",
-        cpapMiniText: "Since 2020, I also run <a href=\"https://cpapblog.pl\" target=\"_blank\" rel=\"noopener\">CPAPblog.pl</a> - Poland\'s largest independent resource on sleep apnea (50,000+ visits/month).<br>I wrote a <a href=\"ksiazka.html\">book</a> on CPAP therapy.",
+        cpapMiniText: "Since 2020, I also run <a href=\"https://cpapblog.pl\" target=\"_blank\" rel=\"noopener\">CPAPblog.pl</a>, Poland\'s largest independent resource on sleep apnea (50,000+ visits/month).<br>I wrote a <a href=\"ksiazka.html\">book</a> on CPAP therapy.",
         artykulyTitle: "Articles",
         artykulySubtitle: "I write about strategy, management, and AI transformation in real-world companies.",
         cyklTitle: "Series: Experience, AI and running a company",
@@ -111,7 +111,7 @@ const content = {
         seriaTitle: "Series: AI, processes, transformation (in Polish)",
         artOldTitle: "Strategy and management",
         seriaNextPrefix: "Next in the series: ",
-        seriaHint: "Ten articles in reading order (Polish). Number 1 sets up the rest.",
+        seriaHint: "Ten articles in reading order (Polish). The first one sets up the rest.",
         articles: ["Growth Department", "Owner: From Operations to Strategy", "Why 80% of Implementations Fail", "Small vs. Large Networks", "Category Management", "Restructuring: Świat Zdrowia"],
         articlesDesc: ["Why every company above 50 people needs a department whose only job is thinking ahead.", "When the owner stops firefighting and starts building systems.", "It's not about the technology. It's about the people who have to work with it.", "Different problems, different tools, same goal.", "How to manage assortment so every meter of shelf space earns.", "Case study: how to bring order to a network of 1,200 pharmacies."],
         kontaktTitle: "Contact",
@@ -235,6 +235,11 @@ const content = {
         document.getElementById(`proj${i}-title`).textContent = data[`proj${i}`].title;
         document.getElementById(`proj${i}-company`).textContent = data[`proj${i}`].company;
         document.getElementById(`proj${i}-desc`).textContent = data[`proj${i}`].desc;
+        const fig = document.getElementById(`proj${i}-fig`);
+        if (fig) {
+          fig.textContent = data[`proj${i}`].fig;
+          document.getElementById(`proj${i}-figlabel`).textContent = data[`proj${i}`].figLabel;
+        }
       }
       document.getElementById('standardyTitle').textContent = data.standardyTitle;
       document.getElementById('standardySubtitle').textContent = data.standardySubtitle;
@@ -636,9 +641,10 @@ const content = {
       var current = null;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { current = e.target.id; }
+          if (e.isIntersecting) { current = e.target.id || null; }  // hero nie ma id: nic nie podświetlamy
         });
         links.forEach(function (a) { a.classList.toggle('is-active', current !== null && a === byId[current]); });
       }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
       Object.keys(byId).forEach(function (id) { io.observe(document.getElementById(id)); });
+      io.observe(document.querySelector('.hero'));
     })();
