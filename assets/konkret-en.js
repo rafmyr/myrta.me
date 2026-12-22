@@ -17,7 +17,7 @@ phone.onchange=()=>{toggle(false);if(!phone.matches&&!$('.reply:not([hidden])'))
 const observer=new ResizeObserver(measure);answers.forEach(a=>observer.observe(a));measure();
 const box=$('.box'),turn=$('.turn');let face=0,x=0,origin=0,active=false;
 function rotate(angle){box.style.setProperty('--rot',angle+'deg')}
-function settle(){let back=Math.abs(face%2)===1;box.style.transition='';$('.stage').classList.toggle('readingBox',back);rotate(face*180+(back?0:-23));turn.lastElementChild.textContent=back?'Show front':'Turn the box';turn.setAttribute('aria-pressed',back);turn.setAttribute('aria-label',back?'Show the front of the box':'Turn the Konkret box to read the ingredients')}
+function settle(){let back=Math.abs(face%2)===1;box.style.transition='';$('.stage').classList.toggle('readingBox',back);rotate(face*180+(back?0:-23));turn.lastElementChild.textContent=back?'Show front':'Turn the box';turn.setAttribute('aria-pressed',back);turn.setAttribute('aria-label',back?'Show the front of the box':'Turn the Substance box to read the ingredients')}
 turn.onclick=()=>{face--;settle()};
 box.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;x=e.clientX;active=true;box.setPointerCapture(e.pointerId);origin=face*180+(face%2?0:-23);box.style.transition='none'};
 box.onpointermove=e=>{if(active&&e.isPrimary)rotate(origin+Math.max(-180,Math.min(180,(e.clientX-x)*180/box.offsetWidth)))};
