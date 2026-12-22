@@ -53,10 +53,10 @@ ET.parse(ROOT / 'sitemap.xml')
 
 # spójność wersji assetów, długości <title>/description, JSON-LD, pliki og:image
 import json, re
-versions = set()
+versions = {}
 for path in files:
     text = path.read_text()
-    versions.update(re.findall(r'assets/[a-z-]+\.(?:js|css)\?v=(\d+)', text))
+    for name, v in re.findall(r'assets/([a-z-]+\.(?:js|css))\?v=(\d+)', text): versions.setdefault(name, set()).add(v)
     title = re.search(r'<title>([^<]*)</title>', text)
     if title and len(title.group(1)) > 65: errors.append(f'{path.relative_to(ROOT)}: <title> {len(title.group(1))} znaków (max 65)')
     desc = re.search(r'name="description" content="([^"]*)"', text)
@@ -66,7 +66,8 @@ for path in files:
         except ValueError as exc: errors.append(f'{path.name}: JSON-LD {exc}')
     for url in re.findall(r'(?:og:image|twitter:image)" content="https://myrta\.me/([^"]+)"', text):
         if not (ROOT / url).exists(): errors.append(f'{path.name}: brak pliku og:image {url}')
-if len(versions) > 1: errors.append(f'niespójne wersje assets/*?v= : {sorted(versions)}')
+for name, vs in versions.items():
+    if len(vs) > 1: errors.append(f'niespójne wersje assets/{name}?v= : {sorted(vs)}')
 
 # CSP: brak atrybutów on*=, każdy inline <script> ma hash w .htaccess; lastmod artykułów = data z JSON-LD
 import hashlib, base64

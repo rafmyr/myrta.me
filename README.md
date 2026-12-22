@@ -33,4 +33,4 @@ Gating artykulow po dacie zostal usuniety: cala seria AI jest publiczna od 17.08
 | `scripts/make-og.js` | generator obrazow podgladu i ikon (Playwright) |
 | `robots.txt`, `sitemap.xml` | SEO |
 
-Po zmianie pliku w `assets/` podbij `?v=` we wszystkich stronach: serwer kaze przegladarkom trzymac CSS i JS przez miesiac.
+Po zmianie pliku w `assets/` podbij `?v=` tego pliku we wszystkich stronach, ktore go laduja: serwer kaze przegladarkom trzymac CSS i JS przez miesiac.
