@@ -12,12 +12,12 @@
   </url>
   <url>
     <loc>https://myrta.me/artykuly.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://myrta.me/articles.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -193,6 +193,11 @@
   <url>
     <loc>https://myrta.me/art-dzial-rozwoju.html</loc>
     <lastmod>2025-10-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://myrta.me/art-dlaczego-decyzje-utykaja.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
